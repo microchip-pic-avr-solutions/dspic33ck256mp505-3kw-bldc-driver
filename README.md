@@ -4,7 +4,7 @@
     <img alt="Microchip Logo." src="images/microchip_logo_black_red.png">
 </picture> 
 
-## %repoDescritpion%
+## dspic33ck256mp505 3kw bldc driver
 
 Board Image if any.
 
