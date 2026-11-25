@@ -1,0 +1,307 @@
+meta :
+  timeStamp : 2026-10-20T07:34:35.956Z
+version: 1
+modules:
+  adc:
+    args:
+      customName: "MCC_ADC"
+      interruptDriven: false
+      resolution: 12
+      requestedSharedSamplingTime_us: 0.3
+      requestedDedCoreSamplingTimeData:
+      - core: "Core0"
+        requestedSamplingTime_us: 0.3
+      - core: "Core1"
+        requestedSamplingTime_us: 0.3
+      dataOutputFormat: "Fractional"
+    results:
+      channelConfigurations:
+      - interruptEnable: false
+        channel: "AN0"
+        signedDataFormat: true
+        customName: "MCAF_ADC_PHASEA_CURRENT"
+        core: "Core0"
+        conversionTrigger: null
+      - interruptEnable: false
+        channel: "AN4"
+        signedDataFormat: true
+        customName: "MCAF_ADC_PHASEB_CURRENT"
+        core: "Shared"
+        conversionTrigger: null
+      - interruptEnable: false
+        channel: "AN1"
+        signedDataFormat: true
+        customName: "MCAF_ADC_PHASEC_CURRENT"
+        core: "Core1"
+        conversionTrigger: null
+      - interruptEnable: false
+        channel: "AN15"
+        signedDataFormat: true
+        customName: "MCAF_ADC_DCLINK_VOLTAGE"
+        core: "Shared"
+        conversionTrigger: null
+      - interruptEnable: false
+        channel: "AN17"
+        signedDataFormat: true
+        customName: "MCAF_ADC_POTENTIOMETER"
+        core: "Shared"
+        conversionTrigger: null
+      - interruptEnable: false
+        channel: "AN12"
+        signedDataFormat: false
+        customName: "MCAF_ADC_BRIDGE_TEMPERATURE"
+        core: "Shared"
+        conversionTrigger: null
+  oscillator:
+    shouldAutoAssignDescendants: true
+    args:
+      mainClockArg:
+        mainClockInputFrequency_Hz: 8000000
+        setMaximumSystemFrequency: true
+        fvcoDivider: 4
+        mainClockSource: "FRC Oscillator with PLL"
+    results:
+      customName: "motorClock"
+  wdt:
+    shouldAutoAssignDescendants: true
+    args:
+      wdtEnable: true
+      requestedWdtPeriod_ms: 1
+      wdtMode: "Non-Window mode"
+      wdtEnableType: "Software"
+    results:
+      customName: "motorWDT"
+  tmrProfile:
+    shouldAutoAssignDescendants: true
+    args:
+      interruptDriven: false
+      getInterfaceAPI: false
+      moduleEnable: true
+    results:
+      customName: "MCC_TMR_PROFILE"
+      plibRequests:
+        clkSrc: "FOSC/2"
+        clkPrescaler: 1
+        periodCount: 65535
+  pwm:
+    shouldAutoAssignDescendants: true
+    args:
+      polaritySettings:
+        polarityUpper: "Active-high"
+        polarityLower: "Active-high"
+      interruptDriven: false
+      faultInputPolarity: "Active-high"
+      synchronousUpdate: true
+      pwmGeneratorMapping:
+      - generator: 1
+        name: "MOTOR1_PHASE_A"
+        swapBitEnable: false
+      - generator: 2
+        name: "MOTOR1_PHASE_B"
+        swapBitEnable: false
+      - generator: 3
+        name: "MOTOR1_PHASE_C"
+        swapBitEnable: false
+      requestedFrequency_Hz: 20000.0
+      requestedDeadTime_us: 1.0
+    results:
+      customName: "MCC_PWM"
+      faultInputSource: "CMP1 Output"
+  icd:
+    shouldAutoAssignDescendants: true
+    results:
+      setIcd: "Communicate on PGC3 and PGD3"
+  comparator:
+    shouldAutoAssignDescendants: true
+    args:
+      outputPolarity: "Non-Inverted"
+    results:
+      eventPolarity: "Interrupts are disabled"
+      dacMode: "Dc-Mode"
+      customName: "MCC_CMP"
+      comparatorHysteresispolarity: "Rising Edge"
+      interruptDriven: false
+      slopeModeValues:
+        startSignal: "None"
+        steadyStateTime_s: 0
+        stopSignalA: "None"
+        stopSignalB: "None"
+        transitionModeTime_s: 0
+        direction: "Negative"
+      digitalFilterEnable: false
+      comparatorHysteresisSelect: "None"
+      invertedSourceSelected: ""
+      dacOutputEnable: false
+      blankEnable: false
+      nonInvertedSourceSelected: "CMP1A"
+      dacDataValues:
+        slopeData: 0
+        dataLow: 205
+        dataHigh: 3891
+      hystereticModeValues:
+        blankPeriod: 0
+        comparatorFunctionInput: "None"
+  opamp:
+    shouldAutoAssignDescendants: true
+    results:
+      opaSettingsInfo:
+      - opInstanceNumber: 1
+        opaEnable: true
+        outputMonitorEnable: true
+        customName: "MCC_OPA_1"
+        unityGainEnable: false
+        differentialInputMode: "Use both NMOS and PMOS"
+      - opInstanceNumber: 2
+        opaEnable: true
+        outputMonitorEnable: true
+        customName: "MCC_OPA_2"
+        unityGainEnable: false
+        differentialInputMode: "Use both NMOS and PMOS"
+      - opInstanceNumber: 3
+        opaEnable: true
+        outputMonitorEnable: true
+        customName: "MCC_OPA_3"
+        unityGainEnable: false
+        differentialInputMode: "Use both NMOS and PMOS"
+      customName: "opamp"
+  tmrTick:
+    args:
+      interruptDriven: true
+      requestedTimerPeriod_ms: 1
+      getInterfaceAPI: false
+      moduleEnable: true
+    results:
+      customName: "MCC_TMR_TICK"
+      plibRequests: {}
+  uart:
+    shouldAutoAssignDescendants: true
+    args:
+      baudrate: 115200
+      stopBits: 1
+      rxDataBufferSize: 8
+      parity: "None"
+      dataSize: 8
+      customName: "MCC_UART"
+      interruptDriven: false
+      importerName: "motorBench"
+      txDataBufferSize: 8
+    results:
+      plibRequests:
+        pinRequest:
+        - lockPinData:
+            lockPinNameRegEx: ".*\\bRC8\\b"
+            lockPinAliasRegEx: "U[1-9]TX"
+          moduleName: "TX"
+          reqPinAttribs:
+          - setOpenDrain: false
+            setWeakPullUp: false
+            customName: "motorUartTx"
+            setWeakPullDown: false
+            startHigh: true
+            pinNameRegEx: ".*\\bRC8\\b"
+            interruptOnChange: "none"
+            setAnalog: false
+          direction: "output"
+        - lockPinData:
+            lockPinNameRegEx: ".*\\bRC9\\b"
+            lockPinAliasRegEx: "U[1-9]RX"
+          moduleName: "RX"
+          reqPinAttribs:
+          - setOpenDrain: false
+            setWeakPullUp: false
+            customName: "motorUartRx"
+            setWeakPullDown: false
+            startHigh: false
+            pinNameRegEx: ".*\\bRC9\\b"
+            interruptOnChange: "none"
+            setAnalog: false
+          direction: "input"
+  gpio:
+    shouldAutoAssignDescendants: true
+    results:
+      rows:
+      - behaviourMeta:
+          lockPinRegEx: ".*\\bRC11\\b"
+          lockPinNameReEx: ".*\\bRC11\\b"
+        module: "motorBench"
+        attribs:
+        - cname: "MCAF_LED2"
+          aliasReEx: ".*\\bRC11\\b"
+          wpd: false
+          inv: false
+          analog: false
+          high: false
+          od: false
+          ioc: "NONE"
+          wpu: false
+        filter:
+          module: "GPIO"
+          aliasReEx: ".*\\bRC11\\b"
+        function: "MCAF_LED2"
+        name: "MCAF_LED2"
+        behaviour: "ALWAYS_LOCKED"
+        direction: "output"
+      - behaviourMeta:
+          lockPinRegEx: ".*\\bRC4\\b"
+          lockPinNameReEx: ".*\\bRC4\\b"
+        module: "motorBench"
+        attribs:
+        - cname: "MCAF_HALL_A"
+          aliasReEx: ".*\\bRC4\\b"
+          wpd: false
+          inv: false
+          analog: false
+          high: false
+          od: false
+          ioc: "NONE"
+          wpu: false
+        filter:
+          module: "GPIO"
+          aliasReEx: ".*\\bRC4\\b"
+        function: "MCAF_HALL_A"
+        name: "MCAF_HALL_A"
+        behaviour: "ALWAYS_LOCKED"
+        direction: "input"
+      - behaviourMeta:
+          lockPinRegEx: ".*\\bRC10\\b"
+          lockPinNameReEx: ".*\\bRC10\\b"
+        module: "motorBench"
+        attribs:
+        - cname: "MCAF_HALL_C"
+          aliasReEx: ".*\\bRC10\\b"
+          wpd: false
+          inv: false
+          analog: false
+          high: false
+          od: false
+          ioc: "NONE"
+          wpu: false
+        filter:
+          module: "GPIO"
+          aliasReEx: ".*\\bRC10\\b"
+        function: "MCAF_HALL_C"
+        name: "MCAF_HALL_C"
+        behaviour: "ALWAYS_LOCKED"
+        direction: "input"
+      - behaviourMeta:
+          lockPinRegEx: ".*\\bRC5\\b"
+          lockPinNameReEx: ".*\\bRC5\\b"
+        module: "motorBench"
+        attribs:
+        - cname: "MCAF_HALL_B"
+          aliasReEx: ".*\\bRC5\\b"
+          wpd: false
+          inv: false
+          analog: false
+          high: false
+          od: false
+          ioc: "NONE"
+          wpu: false
+        filter:
+          module: "GPIO"
+          aliasReEx: ".*\\bRC5\\b"
+        function: "MCAF_HALL_B"
+        name: "MCAF_HALL_B"
+        behaviour: "ALWAYS_LOCKED"
+        direction: "input"
+device: "dsPIC33CK256MP505"
