@@ -1,5 +1,5 @@
 meta :
-  timeStamp : 2026-10-20T07:34:35.956Z
+  timeStamp : 2026-11-25T07:53:54.979Z
 version: 1
 modules:
   adc:
@@ -106,7 +106,7 @@ modules:
       requestedDeadTime_us: 1.0
     results:
       customName: "MCC_PWM"
-      faultInputSource: "CMP1 Output"
+      faultInputSource: "CLC1 output"
   icd:
     shouldAutoAssignDescendants: true
     results:

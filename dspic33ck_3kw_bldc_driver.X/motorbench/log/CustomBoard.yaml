@@ -1,5 +1,5 @@
 meta :
-  timeStamp : 2026-10-20T07:32:54.999Z
+  timeStamp : 2026-11-25T07:52:51.757Z
 identification:
   id: "ev-3kW"
   displayName: "3kW Compact BLDC Motor Reference Design"
@@ -82,7 +82,7 @@ peripherals:
       c: 3
     fault:
       polarity: "active-high"
-      source: "CMP1"
+      source: "CLC1"
   opamp:
     enabled:
     - 1

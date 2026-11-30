@@ -122,7 +122,7 @@ __attribute__((section("diagnostics_cinfo, info"), keep)) char MCAF_data_model_s
   ": true}},\"samplingTime\": {\"default\": 3e-07,\"minimum\": 3e-07,\"maximum\": 3"
   "e-07}},\"pwm\": {\"polarity\": {\"upper\": \"active-high\",\"lower\": \"active-h"
   "igh\"},\"generators\": {\"a\": 1,\"b\": 2,\"c\": 3},\"fault\": {\"polarity\": \""
-  "active-high\",\"source\": \"CMP1\"}},\"opamp\": {\"enabled\": [1,2,3]},\"compara"
+  "active-high\",\"source\": \"CLC1\"}},\"opamp\": {\"enabled\": [1,2,3]},\"compara"
   "tor\": {\"source\": \"CMP1A\",\"inverted\": false,\"threshold\": 0.95},\"gpio\":"
   " {\"MCAF_LED2\": {\"pin\": \"RC11\",\"direction\": \"output\",\"polarity\": \"ac"
   "tive-high\"},\"MCAF_HALL_A\": {\"direction\": \"input\",\"pin\": \"RC4\",\"polar"

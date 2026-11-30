@@ -8,6 +8,6 @@
 - Sensorless FOC with velocity (speed) outer loop, classic open-loop startup and transition to closed-loop operation.
 - Three-shunt phase current measurement using the on-chip operational amplifiers.
 - 20 kHz PWM with 1 µs dead time.
-- Hardware overcurrent protection on all three phases (CMP1, CMP2 and CMP3 combined in CLC1 as the PWM fault source, 100 A trip). Overcurrent faults are reported reliably through MCAF, and the tripped phase is recorded in the `ocFault` diagnostic structure.
+- Hardware overcurrent protection on all three phases (CMP1, CMP2 and CMP3 combined in CLC1; CLC1 selected as the PWM fault source in the board file; 243 A trip). Overcurrent faults are reported reliably through MCAF, and the tripped phase is recorded in the `ocFault` diagnostic structure.
 - Operation over an 18 V to 85 V DC input (48 V nominal); motor parameters tuned for the EV-Hub-1.5kW hub motor profile (84 RPM to 750 RPM).
 - Motor start/stop and speed control through the X2C-Scope plug-in over UART at 115200 baud; optional speed reference from the potentiometer analog input.

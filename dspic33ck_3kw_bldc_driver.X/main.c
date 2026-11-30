@@ -27,20 +27,10 @@
 
 /* Phase overcurrent protection: CMP1 (Phase A, CMP1A), CMP2 (Phase C, CMP2D)
  * and CMP3 (Phase B, CMP3B) are OR-ed in CLC1 (OR-XOR mode, Gate 1 only).
- * Route the latched Fault PCI of all three PWM generators to CLC1, so an
- * overcurrent on any phase shuts down PWM1, PWM2 and PWM3 in hardware.
- * Must run after SYSTEM_Initialize() (which writes PSS = Comparator 1)
- * and before MCAF_MainInit() turns the PWM on. */
-#define PWM_PCI_SOURCE_CLC1   0x1FU   /* PSS<4:0> = 11111 = CLC1 */
-
-/* Phase-current hardware overcurrent threshold (CMP1 = A, CMP3 = B, CMP2 = C)
- * Scaling: 270 A fullscale = 1.65 V above the 1.65 V zero-current bias.
- * DAC usable range is 5..95% of AVDD (205..3890 counts) -> max trip ~243 A. */
-#define OC_CURRENT_FULLSCALE_A   270.0
-#define OC_ZERO_CURRENT_COUNTS   2048.0
-#define OC_TRIP_CURRENT_A        100.0    /* 100 A -> 2807 counts */
-#define OC_DAC_COUNTS  ((uint16_t)(OC_ZERO_CURRENT_COUNTS + \
-                      (OC_TRIP_CURRENT_A * 2048.0 / OC_CURRENT_FULLSCALE_A) + 0.5)) 
+ * CLC1 is the latched Fault PCI source of PG1, PG2 and PG3 (board file
+ * 3kW_BLDC_driver.yaml: pwm.fault.source = "CLC1"), so an overcurrent on
+ * any phase shuts down all PWM outputs in hardware.
+ */
 
 #define DAC_IRQM_RISING_EDGE  1U      /* IRQM<1:0> = 01: CMPxIF set on rising edge */
 #define CLC1_ISR_PRIORITY     7U      /* above MCAF ADC ISR (6): capture before current decays */
@@ -67,19 +57,8 @@ typedef struct
 volatile OC_FAULT_STATUS ocFault;
 extern MCAF_MOTOR_DATA motor;
 
-uint16_t tripCurrentLevel;
-static void PWM_OvercurrentFaultSourceInit(void)
+static void OC_FaultCaptureInit(void)
 {
-    /* Same trip level on all three phase comparators */
-    DAC1DATHbits.DACDATH = OC_DAC_COUNTS;   /* Phase A */
-    DAC2DATHbits.DACDATH = OC_DAC_COUNTS;   /* Phase C */
-    DAC3DATHbits.DACDATH = OC_DAC_COUNTS;   /* Phase B */
-    
-    /* Any phase overcurrent (CLC1 = CMP1|CMP2|CMP3) faults all generators */
-    PG1FPCILbits.PSS = PWM_PCI_SOURCE_CLC1;   /* Phase A generator */
-    PG2FPCILbits.PSS = PWM_PCI_SOURCE_CLC1;   /* Phase B generator */
-    PG3FPCILbits.PSS = PWM_PCI_SOURCE_CLC1;   /* Phase C generator */
-
     /* Diagnostics only (PWM shutdown stays pure hardware):
      * latch which comparator fired in CMPxIF (no CMP interrupt enabled) */
     DAC1CONLbits.IRQM = DAC_IRQM_RISING_EDGE;
@@ -174,9 +153,8 @@ static void OC_FaultStatusUpdate(void)
 int main(void)
 {
     SYSTEM_Initialize();
-    PWM_OvercurrentFaultSourceInit();
+    OC_FaultCaptureInit();
     MCAF_MainInit();
-    tripCurrentLevel = OC_TRIP_CURRENT_A;
     /*For turning on the switch to gate driver supply +12V_SW*/
     _TRISC12 = 0;
     _LATC12 = 1;

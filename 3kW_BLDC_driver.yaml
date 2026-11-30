@@ -80,7 +80,7 @@ peripherals:
       c: 3
     fault:
       polarity: "active-high"
-      source: "CMP1"
+      source: "CLC1"
   opamp:
     enabled:
     - 1
