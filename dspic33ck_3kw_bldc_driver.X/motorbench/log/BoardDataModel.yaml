@@ -1,0 +1,127 @@
+meta :
+  timeStamp : 2026-11-25T07:53:54.973Z
+boardConfig:
+  identification:
+    id: "ev-3kW"
+    displayName: "3kW Compact BLDC Motor Reference Design"
+    description: "Motor controller for BLDC/PMSM motors"
+  characteristics:
+    device: "dsPIC33CK256MP505"
+    voltage:
+      phase:
+        timeConstant: 2.3318E-4
+        fullscale: 116.05
+      dcLink:
+        timeConstant: 2.3318E-4
+        fullscale: 116.05
+        minimum: 18.0
+        maximum: 85.0
+        default: 48.0
+    current:
+      phase:
+        fullscale: 270.0
+        maximum:
+          continuous: 50
+        timeConstant: 1.81331E-6
+      dcLink:
+        fullscale: 270.0
+        timeConstant: 1.81331E-6
+    pwm:
+      frequency:
+        minimum: 1000
+        maximum: 100000
+        default: 20000
+      deadTime:
+        minimum: 6.7E-7
+        maximum: 6.0E-6
+        default: 1.0E-6
+      dutyCycle:
+        minimum: 0.009
+        maximum: 0.975
+  peripherals:
+    oscillator:
+      clockSource: "internal FRC"
+      inputClockFrequency: 8000000
+    adc:
+      current:
+        a:
+          channel: "AN0"
+          inverted: true
+          signed: true
+        b:
+          channel: "AN4"
+          inverted: true
+          signed: true
+        c:
+          channel: "AN1"
+          inverted: true
+          signed: true
+      voltage:
+        dcLink:
+          channel: "AN15"
+          signed: true
+      other:
+        bridgeTemperature:
+          channel: "AN12"
+          signed: false
+          offset: 5000
+          gain: 0.50354
+        potentiometer:
+          channel: "AN17"
+          signed: true
+      samplingTime:
+        default: 3.0E-7
+        minimum: 3.0E-7
+        maximum: 3.0E-7
+    pwm:
+      polarity:
+        upper: "active-high"
+        lower: "active-high"
+      generators:
+        a: 1
+        b: 2
+        c: 3
+      fault:
+        polarity: "active-high"
+        source: "CLC1"
+    opamp:
+      enabled:
+      - 1
+      - 2
+      - 3
+    comparator:
+      source: "CMP1A"
+      inverted: false
+      threshold: 0.95
+    gpio:
+      MCAF_LED2:
+        pin: "RC11"
+        direction: "output"
+        polarity: "active-high"
+      MCAF_HALL_A:
+        direction: "input"
+        pin: "RC4"
+        polarity: "active-high"
+      MCAF_HALL_B:
+        direction: "input"
+        pin: "RC5"
+        polarity: "active-high"
+      MCAF_HALL_C:
+        direction: "input"
+        pin: "RC10"
+        polarity: "active-high"
+    uart:
+      pins:
+        RX: "RC9"
+        TX: "RC8"
+    debugger:
+      channel: 3
+systemParameters:
+  samplingTimeAdc: 3.0E-7
+  pwmFrequency: 20000.0
+  samplingTimeCurrent: 1.0
+  samplingTimeVelocity: 20.0
+  vdcNominal: 48.0
+  setMaximumClockFrequency: true
+  cpuClockFrequency: 1.0E7
+  pwmDeadTime: 1.0E-6
