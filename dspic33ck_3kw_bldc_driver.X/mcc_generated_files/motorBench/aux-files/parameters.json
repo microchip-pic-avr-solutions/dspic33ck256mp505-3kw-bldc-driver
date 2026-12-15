@@ -1,0 +1,1340 @@
+{
+    "metadata": {
+        "build_time": "2026 Feb 13 18:37",
+        "commit": "132024",
+        "version": "R9/RC31"
+    },
+    "parameters": [
+        {
+            "define_name": "MCAF_BRIDGE_TEMPERATURE_FILTER_GAIN",
+            "description": "Pole of bridge temperature low-pass filter",
+            "intended_value": 100.0,
+            "key": "adc.bridge_temperature.filterGain",
+            "q": 16,
+            "scale": 20000.0,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_BRIDGE_TEMPERATURE_GAIN",
+            "description": "temperature gain",
+            "intended_value": 0.50354,
+            "key": "adc.bridge_temperature.gain",
+            "q": 16,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "MCAF_BRIDGE_TEMPERATURE_OFFSET",
+            "description": "temperature offset",
+            "intended_value": 50000000,
+            "key": "adc.bridge_temperature.offset",
+            "units": null
+        },
+        {
+            "define_name": "MCAF_BRIDGE_TEMPERATURE_SLEW_RATE",
+            "description": "Maximum temperature slew rate",
+            "intended_value": 4.0,
+            "key": "adc.bridge_temperature.slewRate",
+            "q": 15,
+            "scale": 100.0,
+            "units": "C/s"
+        },
+        {
+            "define_name": "CURRENT_KAA",
+            "description": "normalized A->A current gain",
+            "intended_value": 1,
+            "key": "adc.currentKaa",
+            "q": 14,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "CURRENT_KAB",
+            "description": "normalized B->A current gain",
+            "intended_value": 0,
+            "key": "adc.currentKab",
+            "q": 14,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "CURRENT_KBA",
+            "description": "normalized A->B current gain",
+            "intended_value": 0,
+            "key": "adc.currentKba",
+            "q": 14,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "CURRENT_KBB",
+            "description": "normalized B->B current gain",
+            "intended_value": 1,
+            "key": "adc.currentKbb",
+            "q": 14,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "CURRENT_KCC",
+            "description": "normalized C->C current gain",
+            "intended_value": 1.0,
+            "key": "adc.currentKcc",
+            "q": 14,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "MCAF_CURRENT_OFS_CAL_COUNT",
+            "description": "number of samples taken for current offset compensation",
+            "intended_value": 128,
+            "key": "adc.currentOffsetCal.count",
+            "units": null
+        },
+        {
+            "define_name": "MCAF_CURRENT_OFS_CAL_FILTER_GAIN",
+            "description": "low-pass filter gain for current offset compensation",
+            "intended_value": 0.25,
+            "key": "adc.currentOffsetCal.filterGain",
+            "q": 16,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "MCAF_CURRENT_OFS_CAL_RANGE",
+            "description": "normalized range of current offset compensation, relative to ADC fullscale",
+            "intended_value": 0.0625,
+            "key": "adc.currentOffsetCal.range",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "MCAF_CURRENT_OFS_CAL_SHIFT",
+            "description": "shift count used to limit offset to 0.5 * 2^(-MCAF_CAL_SHIFT) of ADC fullscale",
+            "intended_value": 3,
+            "key": "adc.currentOffsetCal.shift",
+            "units": null
+        },
+        {
+            "define_name": "MCAF_GAIN_COMP_COUNT",
+            "description": "number of samples taken for gain compensation",
+            "intended_value": 128,
+            "key": "adc.mcafGainCompCount",
+            "units": null
+        },
+        {
+            "define_name": "MCAF_IDC_SCALING_FACTOR",
+            "description": "scaling for Idc",
+            "intended_value": 1.0,
+            "key": "adc.mcafIdcScalingFactor",
+            "q": 14,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "MCAF_VDC_SCALING_FACTOR",
+            "description": "scaling for Vdc",
+            "intended_value": 1.0,
+            "key": "adc.mcafVdcScalingFactor",
+            "q": 10,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "ATPLL_KP_GAIN",
+            "description": "ATPLL estimator Kp gain",
+            "intended_value": 1.9,
+            "key": "atpll.atpllKpGain",
+            "q": 13,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "ATPLL_NORM_DELTAT",
+            "description": "Normalized sampling time for theta calculation",
+            "intended_value": 5e-05,
+            "key": "atpll.atpllNormDeltat",
+            "q": 15,
+            "scale": 0.00111111111111,
+            "units": "seconds"
+        },
+        {
+            "define_name": "ATPLL_NORM_DELTAT_KI",
+            "description": "Normalized sampling time for estimator Ki output",
+            "intended_value": 1.66666666667e-06,
+            "key": "atpll.atpllNormDeltatKi",
+            "q": 15,
+            "scale": 0.000353677651315,
+            "units": "seconds"
+        },
+        {
+            "define_name": "KFILTER_OMEGA",
+            "description": "Filter constant that is used for filtering the estimated Omega",
+            "intended_value": 456.621004566,
+            "key": "atpll.kfilterOmega",
+            "q": 15,
+            "scale": 20000.0,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "KFILTER_PI_OMEGA",
+            "description": "Filter constant that is used for filtering the PI Omega Output",
+            "intended_value": 10000.0,
+            "key": "atpll.kfilterPiOmega",
+            "q": 15,
+            "scale": 20000.0,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_BUTTON_DEBOUNCE_TIME",
+            "description": "UI button debounce time in ISRs",
+            "intended_value": 0.007,
+            "key": "board_service.button.debounceTime",
+            "q": 0,
+            "scale": 0.001,
+            "units": "s"
+        },
+        {
+            "define_name": "MCAF_BUTTON_LONG_PRESS_TIME",
+            "description": "UI button long press time in ISRs",
+            "intended_value": 2.5,
+            "key": "board_service.button.longPressTime",
+            "q": 0,
+            "scale": 0.001,
+            "units": "s"
+        },
+        {
+            "define_name": "MCAF_OVERTEMPERATURE_THRESHOLD",
+            "description": "overtemperature fault threshold",
+            "intended_value": 50.0,
+            "key": "fault_detect.mcafOvertemperatureThreshold",
+            "q": 15,
+            "scale": 327.68,
+            "units": "C"
+        },
+        {
+            "define_name": "VDC_OVERVOLTAGE_THRESHOLD",
+            "description": "overvoltage fault threshold",
+            "intended_value": 87.0,
+            "key": "fault_detect.vdcOvervoltageThreshold",
+            "q": 15,
+            "scale": 116.05,
+            "units": "V"
+        },
+        {
+            "define_name": "VDC_UNDERVOLTAGE_THRESHOLD",
+            "description": "undervoltage fault threshold",
+            "intended_value": 16.0,
+            "key": "fault_detect.vdcUndervoltageThreshold",
+            "q": 15,
+            "scale": 116.05,
+            "units": "V"
+        },
+        {
+            "define_name": "KII",
+            "description": "Current loop integral gain",
+            "intended_value": 101.600775092,
+            "key": "foc.kii",
+            "q": 15,
+            "scale": 4298.14814815,
+            "units": "V/A/s"
+        },
+        {
+            "define_name": "KIP",
+            "description": "Current loop proportional gain",
+            "intended_value": 0.128250971746,
+            "key": "foc.kip",
+            "q": 15,
+            "scale": 0.214907407407,
+            "units": "V/A"
+        },
+        {
+            "define_name": "KWI",
+            "description": "Velocity loop integral gain",
+            "intended_value": 57.2838711824,
+            "key": "foc.kwi",
+            "q": 15,
+            "scale": 5729.57795131,
+            "units": "A/rad"
+        },
+        {
+            "define_name": "KWP",
+            "description": "Velocity loop proportional gain",
+            "intended_value": 3.26894425447,
+            "key": "foc.kwp",
+            "q": 15,
+            "scale": 5.72957795131,
+            "units": "A/(rad/s)"
+        },
+        {
+            "define_name": "MCAF_DEAD_TIME_COMPENSATION_VOLTAGE_DELAY",
+            "description": null,
+            "intended_value": 0,
+            "key": "foc.mcafDeadTimeCompensationVoltageDelay",
+            "units": null
+        },
+        {
+            "define_name": "MCAF_RVDC_MIN",
+            "description": "reciprocal of minimum DC link voltage",
+            "intended_value": 0.0689336997792,
+            "key": "foc.mcafRvdcMin",
+            "q": 12,
+            "scale": 0.00861697544162,
+            "units": "1/V"
+        },
+        {
+            "define_name": "MCAF_RVDC_MIN_VDC",
+            "description": "minimum DC link voltage for which we calculate reciprocals",
+            "intended_value": 14.5066927091,
+            "key": "foc.mcafRvdcMinVdc",
+            "q": 15,
+            "scale": 116.05,
+            "units": "V"
+        },
+        {
+            "define_name": "MCAF_RVDC_Q",
+            "description": "binary point for reciprocal voltages",
+            "intended_value": 12,
+            "key": "foc.mcafRvdcQ",
+            "units": null
+        },
+        {
+            "define_name": "HAL_PARAM_ADC_TRIGGER_DELAY",
+            "description": "ADC sampling delay",
+            "intended_value": 0,
+            "key": "hal.adcTriggerDelay",
+            "q": 0,
+            "scale": 5e-09,
+            "units": "s"
+        },
+        {
+            "define_name": "HAL_PARAM_DEADTIME_COUNTS",
+            "description": "Dead time in PWM clock cycles",
+            "intended_value": 1e-06,
+            "key": "hal.deadtimeCounts",
+            "q": 0,
+            "scale": 5e-09,
+            "units": "s"
+        },
+        {
+            "define_name": "HAL_PARAM_MAX_DUTY_COUNTS",
+            "description": "Maximum duty cycle register value in counts",
+            "intended_value": 0.955,
+            "key": "hal.maxDutyCounts",
+            "q": 0,
+            "scale": 0.0002,
+            "units": ""
+        },
+        {
+            "define_name": "HAL_PARAM_MAX_DUTY_Q15",
+            "description": "Maximum duty cycle register value, as ratio",
+            "intended_value": 0.955,
+            "key": "hal.maxDutyQ15",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "HAL_PARAM_MAX_LOWER_DUTY_COUNTS",
+            "description": "Maximum low-side duty cycle register value in counts",
+            "intended_value": 0.971,
+            "key": "hal.maxLowerDutyCounts",
+            "q": 0,
+            "scale": 0.0002,
+            "units": ""
+        },
+        {
+            "define_name": "HAL_PARAM_MIN_DUTY_COUNTS",
+            "description": "Minimum duty cycle register value in counts",
+            "intended_value": 0.029,
+            "key": "hal.minDutyCounts",
+            "q": 0,
+            "scale": 0.0002,
+            "units": ""
+        },
+        {
+            "define_name": "HAL_PARAM_MIN_DUTY_Q15",
+            "description": "Minimum duty cycle register value, as ratio",
+            "intended_value": 0.029,
+            "key": "hal.minDutyQ15",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "HAL_PARAM_MIN_LOWER_DUTY_COUNTS",
+            "description": "Minimum low-side duty cycle register value in counts",
+            "intended_value": 0.045,
+            "key": "hal.minLowerDutyCounts",
+            "q": 0,
+            "scale": 0.0002,
+            "units": ""
+        },
+        {
+            "define_name": "HAL_PARAM_PWM_PERIOD_COUNTS",
+            "description": "PWM period register value in PWM clock cycles",
+            "intended_value": 2.5e-05,
+            "key": "hal.pwmPeriodCounts",
+            "q": 0,
+            "scale": 5e-09,
+            "units": "s"
+        },
+        {
+            "define_name": "MCAPI_FULLSCALE_CURRENT",
+            "description": "A",
+            "intended_value": 540.0,
+            "key": "mcapi.fullscale.current",
+            "units": null
+        },
+        {
+            "define_name": "MCAPI_FULLSCALE_TORQUE",
+            "description": "Nm",
+            "intended_value": 168.940804407,
+            "key": "mcapi.fullscale.torque",
+            "units": null
+        },
+        {
+            "define_name": "MCAPI_FULLSCALE_VELOCITY",
+            "description": "RPM",
+            "intended_value": 900.0,
+            "key": "mcapi.fullscale.velocity",
+            "units": null
+        },
+        {
+            "define_name": "MCAPI_FULLSCALE_VOLTAGE",
+            "description": "V",
+            "intended_value": 116.05,
+            "key": "mcapi.fullscale.voltage",
+            "units": null
+        },
+        {
+            "define_name": "KFILTER_IQ",
+            "description": "Filter constant used for filtering the measured current in q-axis",
+            "intended_value": 1000.0,
+            "key": "mcapi.kfilterIq",
+            "q": 15,
+            "scale": 20000.0,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "KFILTER_IS_SQUARED",
+            "description": "Filter constant used for filtering the squared magnitude of measured current",
+            "intended_value": 1000.0,
+            "key": "mcapi.kfilterIsSquared",
+            "q": 15,
+            "scale": 20000.0,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAPI_MAXIMUM_VELOCITY",
+            "description": "Maximum velocity command",
+            "intended_value": 78.5398163397,
+            "key": "mcapi.mcapiMaximumVelocity",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAPI_MINIMUM_VELOCITY",
+            "description": "Minimum velocity command",
+            "intended_value": 8.79645943005,
+            "key": "mcapi.mcapiMinimumVelocity",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_MOTOR_KE",
+            "description": "Back-EMF constant of the motor",
+            "intended_value": 0.41713778866,
+            "key": "motor.ke",
+            "q": 12,
+            "scale": 1.23132874305,
+            "units": "V/(rad/s)"
+        },
+        {
+            "define_name": "MCAF_MOTOR_KE_INVERSE",
+            "description": "Inverse of BEMF constant of the motor",
+            "intended_value": 2.39728940217,
+            "key": "motor.keInverse",
+            "q": 12,
+            "scale": 0.812130802307,
+            "units": "(rad/s)/V"
+        },
+        {
+            "define_name": "MCAF_MOTOR_L0_BASE_DT",
+            "description": "Common-mode stator inductance (line-to-neutral)",
+            "intended_value": 0.000205,
+            "key": "motor.l0BaseDt",
+            "q": 10,
+            "scale": 1.07453703704e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_L0_BASE_OMEGA_E",
+            "description": "Common-mode stator inductance (line-to-neutral)",
+            "intended_value": 0.000205,
+            "key": "motor.l0BaseOmegaE",
+            "q": 13,
+            "scale": 7.60079471021e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_L1_BASE_DT",
+            "description": "Differential-mode stator inductance (line-to-neutral)",
+            "intended_value": 0.0,
+            "key": "motor.l1BaseDt",
+            "q": 10,
+            "scale": 1.07453703704e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_L1_BASE_OMEGA_E",
+            "description": "Differential-mode stator inductance (line-to-neutral)",
+            "intended_value": 0.0,
+            "key": "motor.l1BaseOmegaE",
+            "q": 13,
+            "scale": 7.60079471021e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_LD_BASE_DT",
+            "description": "Stator d-axis inductance (line-to-neutral)",
+            "intended_value": 0.000205,
+            "key": "motor.ldBaseDt",
+            "q": 10,
+            "scale": 1.07453703704e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_LD_BASE_OMEGA_E",
+            "description": "Stator d-axis inductance (line-to-neutral)",
+            "intended_value": 0.000205,
+            "key": "motor.ldBaseOmegaE",
+            "q": 13,
+            "scale": 7.60079471021e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_LMAX_BASE_DT",
+            "description": "Maximum of Ld, Lq",
+            "intended_value": 0.000205,
+            "key": "motor.lmaxBaseDt",
+            "q": 10,
+            "scale": 1.07453703704e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_LMAX_BASE_OMEGA_E",
+            "description": "Maximum of Ld, Lq",
+            "intended_value": 0.000205,
+            "key": "motor.lmaxBaseOmegaE",
+            "q": 13,
+            "scale": 7.60079471021e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_LQ_BASE_DT",
+            "description": "Stator q-axis inductance (line-to-neutral)",
+            "intended_value": 0.000205,
+            "key": "motor.lqBaseDt",
+            "q": 10,
+            "scale": 1.07453703704e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_LQ_BASE_OMEGA_E",
+            "description": "Stator q-axis inductance (line-to-neutral)",
+            "intended_value": 0.000205,
+            "key": "motor.lqBaseOmegaE",
+            "q": 13,
+            "scale": 7.60079471021e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_LS_BASE_DT",
+            "description": "Stator inductance (line-to-neutral)",
+            "intended_value": 0.000205,
+            "key": "motor.lsBaseDt",
+            "q": 10,
+            "scale": 1.07453703704e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_LS_BASE_OMEGA_E",
+            "description": "Stator inductance (line-to-neutral)",
+            "intended_value": 0.000205,
+            "key": "motor.lsBaseOmegaE",
+            "q": 13,
+            "scale": 7.60079471021e-05,
+            "units": "H"
+        },
+        {
+            "define_name": "MCAF_MOTOR_PSI_BASE_DT",
+            "description": "Magnetic Flux of the motor",
+            "intended_value": 0.0139045929553,
+            "key": "motor.psiBaseDt",
+            "q": 13,
+            "scale": 0.0058025,
+            "units": "V*s"
+        },
+        {
+            "define_name": "MCAF_MOTOR_PSI_BASE_OMEGA_E",
+            "description": "Magnetic Flux of the motor",
+            "intended_value": 0.0139045929553,
+            "key": "motor.psiBaseOmegaE",
+            "q": 14,
+            "scale": 0.0410442914351,
+            "units": "V*s"
+        },
+        {
+            "define_name": "MCAF_MOTOR_RELATIVE_SALIENCY",
+            "description": "Relative saliency = (Lq-Ld)/(Lq+Ld)",
+            "intended_value": 0.0,
+            "key": "motor.relativeSaliency",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "MCAF_MOTOR_RS",
+            "description": "Stator resistance (line-to-neutral)",
+            "intended_value": 0.11,
+            "key": "motor.rs",
+            "q": 15,
+            "scale": 0.214907407407,
+            "units": "ohm"
+        },
+        {
+            "define_name": "MCAF_MOTOR_SALIENCY_RATIO",
+            "description": "Saliency ratio Lq/Ld",
+            "intended_value": 1.0,
+            "key": "motor.saliencyRatio",
+            "q": 12,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "RATED_MOTOR_IPEAK",
+            "description": "rated allowable current of motor (peak amplitude)",
+            "intended_value": 50.0,
+            "key": "operation.ilimit.ratedMotorIpeak",
+            "units": "A"
+        },
+        {
+            "define_name": "MCAF_RELATIVE_SALIENCY_THRESHOLD",
+            "description": "Relative saliency threshold = (xi-1.0)/(xi+1.0)",
+            "intended_value": 0.111111111111,
+            "key": "operation.mcafRelativeSaliencyThreshold",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "MCAF_VELOCITY_COMMAND_MAX",
+            "description": "Maximum velocity command",
+            "intended_value": 78.5398163397,
+            "key": "operation.mcafVelocityCommandMax",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_VELOCITY_COMMAND_MIN",
+            "description": "Minimum velocity command",
+            "intended_value": 8.79645943005,
+            "key": "operation.mcafVelocityCommandMin",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_VELOCITY_NOMINAL",
+            "description": "Nominal velocity (base speed): nominal no-load speed at nominal supply voltage with no flux weakening",
+            "intended_value": 62.8318530718,
+            "key": "operation.mcafVelocityNominal",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_CLOSED_LOOP_STOPPING_SPEED",
+            "description": "Speed threshold for a closed-loop stop",
+            "intended_value": 3.14159265359,
+            "key": "operation.run.closedLoopStopping.speed",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_CLOSED_LOOP_STOPPING_TIME",
+            "description": "Minimum time for achieving a closed-loop stop below the speed threshold",
+            "intended_value": 0.5,
+            "key": "operation.run.closedLoopStopping.time",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "VELOCITY_COASTDOWN_TIME",
+            "description": "estimate of worst-case time needed to decelerate to a stop",
+            "intended_value": 1.07792197832,
+            "key": "operation.run.velocityCoastdownTime",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "VELOCITY_SLEWRATE_LIMIT_ACCEL",
+            "description": "slew rate limit for velocity commands during acceleration",
+            "intended_value": 0.851882858117,
+            "key": "operation.run.velocitySlewrateLimitAccel",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "VELOCITY_SLEWRATE_LIMIT_DECEL",
+            "description": "slew rate limit for velocity commands during deceleration",
+            "intended_value": 0.0422889357435,
+            "key": "operation.run.velocitySlewrateLimitDecel",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_CURRENT_CTRL_D_OUT_LIMIT",
+            "description": "Limit for output line-to-line voltage of d-axis current controller, expressed as a fraction of DC link voltage",
+            "intended_value": 1.0,
+            "key": "overmodulation.dOutLimit",
+            "q": 15,
+            "scale": 1.73205080757,
+            "units": "line-to-line"
+        },
+        {
+            "define_name": "MCAF_CURRENT_CTRL_DQ_MAGNITUDE_LIMIT",
+            "description": "Limit for output magnitude of current controllers which triggers voltage saturation, expressed as a fraction of DC link voltage",
+            "intended_value": 0.95,
+            "key": "overmodulation.dqMagnitudeLimit",
+            "q": 15,
+            "scale": 1.73205080757,
+            "units": "line-to-line"
+        },
+        {
+            "define_name": "MCAF_CURRENT_CTRL_Q_OUT_LIMIT",
+            "description": "Limit for output line-to-line voltage of q-axis current controller, expressed as a fraction of DC link voltage",
+            "intended_value": 1.15,
+            "key": "overmodulation.qOutLimit",
+            "q": 15,
+            "scale": 1.73205080757,
+            "units": "line-to-line"
+        },
+        {
+            "define_name": "D_ILIMIT_HS",
+            "description": "Maximum rate of change of current dI/dt, used as limit at high velocity operating range",
+            "intended_value": 405000.0,
+            "key": "pll.dIlimitHs",
+            "q": 15,
+            "scale": 10800000.0,
+            "units": "A/s"
+        },
+        {
+            "define_name": "D_ILIMIT_LS",
+            "description": "Maximum rate of change of current dI/dt, used as limit at low velocity operating range\n(Note: this has a different scaling factor from D_ILIMIT_HS to account for the subsampling factor PLL_LOWSPEED_DIBYDT_PRESCALER)",
+            "intended_value": 324000.0,
+            "key": "pll.dIlimitLs",
+            "q": 15,
+            "scale": 1350000.0,
+            "units": "A/s"
+        },
+        {
+            "define_name": "DECIMATE_BASE_SPEED",
+            "description": "Decimation speed threshold, below which velocity \n                  estimation is optimized for stability",
+            "intended_value": 6.28318530718,
+            "key": "pll.decimateBaseSpeed",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "KFILTER_ESDQ",
+            "description": "Filter constant that is used for filtering the estimated \n                  BEMF, at nominal velocity",
+            "intended_value": 731.991088286,
+            "key": "pll.kfilterEsdq",
+            "q": 15,
+            "scale": 20000.0,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "KFILTER_ESDQ_FW",
+            "description": "Filter constant that is used for filtering the estimated \n                  BEMF, during field-weakening",
+            "intended_value": 100.0976562,
+            "key": "pll.kfilterEsdqFw",
+            "q": 15,
+            "scale": 20000.0,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "KFILTER_VELESTIM",
+            "description": "Filter contant that is used for \n                  filtering the estimated velocity",
+            "intended_value": 456.621004566,
+            "key": "pll.kfilterVelestim",
+            "q": 15,
+            "scale": 20000.0,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_PLL_DELAY_MATCH",
+            "description": "Add one-cycle delay to match current and voltage sample timing",
+            "intended_value": true,
+            "key": "pll.mcafPllDelayMatch",
+            "units": null
+        },
+        {
+            "define_name": "MCAF_PLL_DT_ANGULAR",
+            "description": "Estimator sampling time used for integrating electrical frequency to obtain electrical angle",
+            "intended_value": 5e-05,
+            "key": "pll.mcafPllDtAngular",
+            "q": 15,
+            "scale": 0.00111111111111,
+            "units": "seconds"
+        },
+        {
+            "define_name": "MCAF_PLL_KE_INVERSE_SCALING",
+            "description": "Empirical scaling factor for 1/Ke scaling",
+            "intended_value": 1.0,
+            "key": "pll.mcafPllKeInverseScaling",
+            "q": 14,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "MCAF_PLL_VELOCITY_FILTER_THRESHOLD",
+            "description": "Velocity filter threshold, below which a slow filter is used",
+            "intended_value": 62.8318530718,
+            "key": "pll.mcafPllVelocityFilterThreshold",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "PLL_LOWSPEED_DIBYDT_PRESCALER",
+            "description": "Number of PLL execution steps per deltaI calculation.\nThis undersampling prescaler must be a power of two",
+            "intended_value": 8,
+            "key": "pll.pllLowspeedDibydtPrescaler",
+            "units": null
+        },
+        {
+            "define_name": "PLL_LOWSPEED_DIBYDT_PRESCALER_SHIFTCOUNT",
+            "description": "Number of shift counts required to compensate \nfor the gain in dI/dt calculation that is due to undersampling",
+            "intended_value": 3,
+            "key": "pll.pllLowspeedDibydtPrescalerShiftcount",
+            "units": null
+        },
+        {
+            "define_name": "MCAF_RECOVERY_STARTUP_ATTEMPTS",
+            "description": "Number of recovery re-trials",
+            "intended_value": 3,
+            "key": "recovery.startupAttempts",
+            "q": 0,
+            "scale": 1,
+            "units": "counts"
+        },
+        {
+            "define_name": "CURRENT_MAXIMUM_COMMAND",
+            "description": "Maximum current command to current controller",
+            "intended_value": 50.0,
+            "key": "sat_pi.currentMaximumCommand",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "CURRENT_SATURATION_THRESHOLD_DOWN",
+            "description": "Threshold limit for current to exit saturation (velocity controller output)",
+            "intended_value": 48.5436893204,
+            "key": "sat_pi.currentSaturationThresholdDown",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "CURRENT_SATURATION_THRESHOLD_UP",
+            "description": "Threshold limit for current to enter saturation (velocity controller output)",
+            "intended_value": 51.5776699029,
+            "key": "sat_pi.currentSaturationThresholdUp",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "VOLTAGE_SATURATION_THRESHOLD_DOWN_CONSTANT",
+            "description": "Threshold limit for voltage to exit saturation (current controller output)",
+            "intended_value": 0.85,
+            "key": "sat_pi.voltageSaturationThresholdDownConstant",
+            "q": 15,
+            "scale": 1.73205080757,
+            "units": "line-to-line"
+        },
+        {
+            "define_name": "VOLTAGE_SATURATION_THRESHOLD_UP_CONSTANT",
+            "description": "Threshold limit for voltage to enter saturation (current controller output)",
+            "intended_value": 0.9,
+            "key": "sat_pi.voltageSaturationThresholdUpConstant",
+            "q": 15,
+            "scale": 1.73205080757,
+            "units": "line-to-line"
+        },
+        {
+            "define_name": "ACTIVE_TIMER_THRESHOLD_LOW_SPEED_DETECT",
+            "description": "Timer threshold to trigger low speed detect.\nIt is set to 3 times (1/natural frequency of velocity loop)",
+            "intended_value": 0.189668429985,
+            "key": "stall_detect.group.activeTimerThresholdLowSpeedDetect",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "ACTIVE_TIMER_THRESHOLD_NEGATIVE_ED_DETECT",
+            "description": "Timer threshold to trigger negative Ed stall detect.\nIt is set to 5 times (1/natural frequency of velocity loop)",
+            "intended_value": 0.316114049976,
+            "key": "stall_detect.group.activeTimerThresholdNegativeEdDetect",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "ACTIVE_TIMER_THRESHOLD_TORQUE_ANGLE_DETECT",
+            "description": "Timer threshold to trigger stall detect based on torque angle.\nIt is set to 3 times (1/natural frequency of velocity loop)",
+            "intended_value": 0.189668429985,
+            "key": "stall_detect.group.activeTimerThresholdTorqueAngleDetect",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "DECIMATION_FACTOR",
+            "description": "decimation factor for 2 stage filter LPF",
+            "intended_value": 100,
+            "key": "stall_detect.group.decimationFactor",
+            "q": 0,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "DECIMATION_FILTER_LPF1_VARIANCE_DETECT_COEFFA1",
+            "description": "Coefficient a1 for 2 stage implementation of LPF. Equation used for calculation:\nf3db*Ts*2*pi. f3db for 1st stage is 10hz",
+            "intended_value": 10.0,
+            "key": "stall_detect.group.decimationFilterLpf1VarianceDetectCoeffa1",
+            "q": 15,
+            "scale": 3183.09886184,
+            "units": "Hz"
+        },
+        {
+            "define_name": "DECIMATION_FILTER_LPF2_VARIANCE_DETECT_COEFFA1",
+            "description": "Coefficient a1 for 2 stage implementation of LPF. Equation used for calculation:\nf3db*Ts*2*pi. f3db for second stage is 1/10th of the natural frequency, Ts is 1/200hz",
+            "intended_value": 1.58170761483,
+            "key": "stall_detect.group.decimationFilterLpf2VarianceDetectCoeffa1",
+            "q": 15,
+            "scale": 31.8309886184,
+            "units": "Hz"
+        },
+        {
+            "define_name": "FILTER_HPF_VARIANCE_DETECT",
+            "description": "HPF filter coefficient for 16bit implementation of HPF.\nf3db is 2x natural frequency.",
+            "intended_value": 31.6341522965,
+            "key": "stall_detect.group.filterHpfVarianceDetect",
+            "q": 16,
+            "scale": 3183.09886184,
+            "units": "Hz"
+        },
+        {
+            "define_name": "FILTER_LPF_NEGATIVE_ED_DETECT",
+            "description": "LPF filter coefficient for negative Ed detect. Equation used for calculation:\nf3db*Ts*2*pi f3d is equal to natural frequency",
+            "intended_value": 15.8170761483,
+            "key": "stall_detect.group.filterLpfNegativeEdDetect",
+            "q": 15,
+            "scale": 3183.09886184,
+            "units": "Hz"
+        },
+        {
+            "define_name": "FILTER_LPF_OVERCURRENT_DETECT",
+            "description": "LPF filter coefficient for over current detect. Equation used for calculation:\nf3db*Ts*2*pi f3d is equal to natural frequency",
+            "intended_value": 15.8170761483,
+            "key": "stall_detect.group.filterLpfOvercurrentDetect",
+            "q": 15,
+            "scale": 3183.09886184,
+            "units": "Hz"
+        },
+        {
+            "define_name": "INACTIVE_TIMER_THRESHOLD_LOW_SPEED_DETECT",
+            "description": "Inactive timer threshold for low speed detect.\nIt is set to (2.0/natural frequency of velocity loop),\nin units of the ADC ISR period.",
+            "intended_value": 0.189668429985,
+            "key": "stall_detect.group.inactiveTimerThresholdLowSpeedDetect",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "INACTIVE_TIMER_THRESHOLD_NEGATIVE_ED_DETECT",
+            "description": "Timer threshold to trigger negative Ed stall detect.\nIt is set to 5 times (1/natural frequency of velocity loop)",
+            "intended_value": 0.316114049976,
+            "key": "stall_detect.group.inactiveTimerThresholdNegativeEdDetect",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "INACTIVE_TIMER_THRESHOLD_TORQUE_ANGLE_DETECT",
+            "description": "Inactive Timer threshold for stall detect based on torque angle.\nIt is set to 3 times (1/natural frequency of velocity loop)",
+            "intended_value": 0.189668429985,
+            "key": "stall_detect.group.inactiveTimerThresholdTorqueAngleDetect",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "TIMER_COUNTS_OVERCURRENT_DETECT",
+            "description": "Overcurrent detector. Normally if the saturation limit was exceeded,\nthen we have a fault in the controllers.\nthen the error should immediately trigger\nTimer threshold to trigger over currents detect.\nIt is set to 2 times (1/natural frequency of current loop)",
+            "intended_value": 0.0158625683825,
+            "key": "stall_detect.group.timerCountsOvercurrentDetect",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "TIMER_COUNTS_VARIANCE_DETECT",
+            "description": "Timer threshold to trigger stall detect based on variance in Ed and Eq.\nIt is set to (1/natural frequency of velocity loop)",
+            "intended_value": 0.0632228099951,
+            "key": "stall_detect.group.timerCountsVarianceDetect",
+            "q": 0,
+            "scale": 0.005,
+            "units": "s"
+        },
+        {
+            "define_name": "THRESHOLD_ED_STALL_DETECT",
+            "description": "Ed detect threshold",
+            "intended_value": 0.01,
+            "key": "stall_detect.thresholdEdStallDetect",
+            "q": 15,
+            "scale": 116.05,
+            "units": "V"
+        },
+        {
+            "define_name": "THRESHOLD_OVERCURRENT_STALL_DETECT",
+            "description": "overcurrent threshold (109.2% of rated allowable current)",
+            "intended_value": 54.6116504854,
+            "key": "stall_detect.thresholdOvercurrentStallDetect",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "STALL_DETECT_TORQUE_ANGLE_COEFF0",
+            "description": "torque angle threshold polynomial, constant term",
+            "intended_value": 0.246096375005,
+            "key": "stall_detect.torque_angle.coeff0",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "STALL_DETECT_TORQUE_ANGLE_COEFF1",
+            "description": "torque angle threshold polynomial, linear term",
+            "intended_value": 0.627067502242,
+            "key": "stall_detect.torque_angle.coeff1",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "STALL_DETECT_TORQUE_ANGLE_COEFF2",
+            "description": "torque angle threshold polynomial, quadratic term",
+            "intended_value": 0.116836122753,
+            "key": "stall_detect.torque_angle.coeff2",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "STALL_DETECT_TORQUE_ANGLE_K",
+            "description": null,
+            "intended_value": 0.277632627995,
+            "key": "stall_detect.torque_angle.k",
+            "q": 15,
+            "scale": 1.0,
+            "units": null
+        },
+        {
+            "define_name": "STALL_DETECT_TORQUE_ANGLE_VELOCITY_THRESHOLD",
+            "description": "Maximum velocity for torque angle stall detection (we inhibit at faster speeds)",
+            "intended_value": 25.1327412287,
+            "key": "stall_detect.torque_angle.velocityThreshold",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "MCAF_RAMPDOWN_DECAY_RATE",
+            "description": "current rampdown decay rate (=1/time constant)",
+            "intended_value": 3.60248198396,
+            "key": "startup.mcafRampdownDecayRate",
+            "q": 24,
+            "scale": 20000.0,
+            "units": "1/s"
+        },
+        {
+            "define_name": "MCAF_RAMPDOWN_END_CURRENT",
+            "description": "current rampdown end threshold",
+            "intended_value": 0.25,
+            "key": "startup.mcafRampdownEndCurrent",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "MCAF_STARTUP_CURRENT",
+            "description": "motor current from end of current rampup phase to end of startup",
+            "intended_value": 5.0,
+            "key": "startup.mcafStartupCurrent",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "MCAF_STARTUP_CURRENT_INITIAL",
+            "description": "motor current at beginning of startup",
+            "intended_value": 0,
+            "key": "startup.mcafStartupCurrentInitial",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "MINSPEEDINRPM",
+            "description": "minimum operating speed in RPM",
+            "intended_value": 84,
+            "key": "startup.minspeedinrpm",
+            "units": null
+        },
+        {
+            "define_name": "STARTUP_ACCEL0_VELOCITY_THRESHOLD",
+            "description": "first startup threshold velocity",
+            "intended_value": 10.6814150222,
+            "key": "startup.startupAccel0VelocityThreshold",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "STARTUP_ACCEL1_VELOCITY_THRESHOLD",
+            "description": "second startup threshold velocity",
+            "intended_value": 10.6814150222,
+            "key": "startup.startupAccel1VelocityThreshold",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "STARTUP_ACCELERATION0",
+            "description": "first startup acceleration rate",
+            "intended_value": 4.67203552011,
+            "key": "startup.startupAcceleration0",
+            "q": 15,
+            "scale": 28.7621397729,
+            "units": "rad/s^2"
+        },
+        {
+            "define_name": "STARTUP_ACCELERATION1",
+            "description": "second startup acceleration rate",
+            "intended_value": 22.9259639501,
+            "key": "startup.startupAcceleration1",
+            "q": 15,
+            "scale": 28.7621397729,
+            "units": "rad/s^2"
+        },
+        {
+            "define_name": "STARTUP_ALIGN_ANGLE_DELTA",
+            "description": "align angle shift after current rampup",
+            "intended_value": 0.523598775598,
+            "key": "startup.startupAlignAngleDelta",
+            "q": 15,
+            "scale": 3.14159265359,
+            "units": "rad"
+        },
+        {
+            "define_name": "STARTUP_ALIGN_TIME",
+            "description": "hold time between current rampup and acceleration",
+            "intended_value": 0.0,
+            "key": "startup.startupAlignTime",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "STARTUP_DAMPING_GAIN",
+            "description": "active damping gain",
+            "intended_value": 2.03042019518,
+            "key": "startup.startupDampingGain",
+            "q": 8,
+            "scale": 5.72957795131,
+            "units": "A/(rad/s)"
+        },
+        {
+            "define_name": "STARTUP_DAMPING_IQMAX",
+            "description": "maximum current amplitude used for active damping",
+            "intended_value": 0.665,
+            "key": "startup.startupDampingIqmax",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "STARTUP_DAMPING_SHIFT",
+            "description": "binary point for active damping gain",
+            "intended_value": 8,
+            "key": "startup.startupDampingShift",
+            "units": null
+        },
+        {
+            "define_name": "STARTUP_DAMPING_THRESHOLD",
+            "description": "threshold velocity for damping",
+            "intended_value": 4.27256600888,
+            "key": "startup.startupDampingThreshold",
+            "q": 15,
+            "scale": 94.2477796077,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "STARTUP_DELTA_T_FACTOR",
+            "description": null,
+            "intended_value": 2949,
+            "key": "startup.startupDeltaTFactor",
+            "units": null
+        },
+        {
+            "define_name": "STARTUP_DELTA_T_FACTOR_ACCELERATION",
+            "description": null,
+            "intended_value": 1,
+            "key": "startup.startupDeltaTFactorAcceleration",
+            "units": null
+        },
+        {
+            "define_name": "STARTUP_HOLD_TIME",
+            "description": "hold time between velocity rampup and current rampdown",
+            "intended_value": 0.0,
+            "key": "startup.startupHoldTime",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "STARTUP_RAMPUP_ANGLE",
+            "description": "align angle shift after current rampup",
+            "intended_value": -0.523598775598,
+            "key": "startup.startupRampupAngle",
+            "q": 15,
+            "scale": 3.14159265359,
+            "units": "rad"
+        },
+        {
+            "define_name": "STARTUP_THETA_ERROR",
+            "description": "value of theta_error at transition",
+            "intended_value": 10.0,
+            "key": "startup.startupThetaError",
+            "q": 15,
+            "scale": 180,
+            "units": "deg"
+        },
+        {
+            "define_name": "STARTUP_THETA_ERROR_CONVERGE_RATE",
+            "description": "convergence rate (electrical frequency) for forcing angle error towards zero, during transition to closed-loop",
+            "intended_value": 17.4532925199,
+            "key": "startup.startupThetaErrorConvergeRate",
+            "q": 24,
+            "scale": 125663.706144,
+            "units": "rad/s"
+        },
+        {
+            "define_name": "STARTUP_TORQUE_RAMPUP_RATE",
+            "description": "increase in current per control cycle, during current rampup",
+            "intended_value": 0.00536585365854,
+            "key": "startup.startupTorqueRampupRate",
+            "q": 15,
+            "scale": 540.0,
+            "units": "A"
+        },
+        {
+            "define_name": "DTCY",
+            "description": "instruction cycle period",
+            "intended_value": 1e-08,
+            "key": "timing.dtcy",
+            "units": "s"
+        },
+        {
+            "define_name": "LOOPTIMEINSEC",
+            "description": "sampling period",
+            "intended_value": 5e-05,
+            "key": "timing.looptimeinsec",
+            "units": "s"
+        },
+        {
+            "define_name": "MCAF_CYCLES_PER_NANOSECOND_Q16",
+            "description": "Instruction clock frequency (converted to cycles per nanosecond Q16 for use in time delays)",
+            "intended_value": 100000000.0,
+            "key": "timing.mcafCyclesPerNanosecondQ16",
+            "q": 16,
+            "scale": 1000000000,
+            "units": "Hz"
+        },
+        {
+            "define_name": "MCAF_ISR_SUBSAMPLE_DIVIDER",
+            "description": "Timestep for velocity loop timing, converted to a divider (one velocity control cycle executes every N ISRs)",
+            "intended_value": 0.001,
+            "key": "timing.mcafIsrSubsampleDivider",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "MCAF_POWER_ON_DELAY",
+            "description": "power-on delay",
+            "intended_value": 0,
+            "key": "timing.mcafPowerOnDelay",
+            "q": 0,
+            "scale": 0.001,
+            "units": "s"
+        },
+        {
+            "define_name": "MCAF_UI_LOOP_TIME_IN_ISRS",
+            "description": "UI update period",
+            "intended_value": 0.1,
+            "key": "timing.mcafUiLoopTimeInIsrs",
+            "q": 0,
+            "scale": 5e-05,
+            "units": "s"
+        },
+        {
+            "define_name": "VELOCITY_LOOP_FREQ",
+            "description": "velocity loop frequency",
+            "intended_value": 1000.0,
+            "key": "timing.velocityLoopFreq",
+            "units": "Hz"
+        },
+        {
+            "define_name": "VELOCITY_LOOP_FREQ_INTEGER",
+            "description": "integer version of velocityLoopFreq",
+            "intended_value": 1000,
+            "key": "timing.velocityLoopFreqInteger",
+            "units": null
+        },
+        {
+            "define_name": "VELOCITY_LOOP_TIME",
+            "description": "velocity loop period",
+            "intended_value": 0.001,
+            "key": "timing.velocityLoopTime",
+            "units": "s"
+        }
+    ]
+}

@@ -1,0 +1,244 @@
+meta :
+  timeStamp : 2026-11-25T07:54:48.730Z
+motor:
+  Tfr: 0.48125
+  B: 0.03221
+  Lq: 2.05E-4
+  poleCount: 60
+  rated_current: 50.0
+  J: 0.01808
+  velocity:
+    nominal: 62.83185307179586
+    maximum: 78.53981633974483
+    units: "rad/s"
+  L: 2.05E-4
+  R: 0.11
+  current:
+    maximum:
+      continuous: 50.0
+      peak: 65.0
+    units: "A"
+  Ld: 2.05E-4
+  Ke: 0.4171377886600168
+  id: "EV-Hub-1.5kW"
+controller: {}
+metadata:
+  data_model:
+    schema_version: 5
+  motorBench:
+    commit_id: "c114bdc6e8ebb44adc1b5cd1e6b92ea0b107647e"
+    version: "2.55.0"
+  MCC:
+    peripherals:
+      instances:
+      - name: "ADC1"
+        type: "adc"
+      - name: "PWM"
+        type: "pwm_hs"
+      - name: "SCCP1"
+        type: "timer"
+      - name: "TMR1"
+        type: "timer"
+      - name: "UART1"
+        type: "uart"
+      - name: "OPA1"
+        type: "opa"
+      - name: "OPA2"
+        type: "opa"
+      - name: "OPA3"
+        type: "opa"
+      - name: "CMP1"
+        type: "cmp"
+    version: "5.9.0"
+    peripheral_library:
+      name: "melody"
+      version: "NA"
+    architecture: "melody"
+operating_range:
+  velocity:
+    units_qualifier: "mechanical"
+    units: "rad/s"
+    minimum: 17.453300000000002
+scdata:
+  setup:
+    communications:
+      baudrate: 625000
+    analysis:
+      spindown_time:
+        units: "s"
+        value: 1.0
+      max_motor_speed:
+        units: "rad/s mechanical"
+        value: 2094.4
+    calibration:
+      vdc:
+        units: "V"
+        value: 48.0
+      resistor:
+        units: "ohms"
+        value: 12.0
+autotune_result:
+  current:
+    Kp: 0.1282509717462703
+    phase_margin: 80.0
+    wc: 792.2027701517293
+    Ki: 101.60077509204648
+    pi_phase_lag: 45.0
+  velocity:
+    Kp: 3.2689442544735794
+    phase_margin: 60.0
+    wc: 99.38162045732469
+    Ki: 57.283871182431305
+    pi_phase_lag: 10.0
+drive:
+  metadata:
+    name: "3kW Compact BLDC Motor Reference Design"
+    id: "ev-3kW"
+  iout:
+    time_constant: 1.81331E-6
+    fullscale: 270.0
+    maximum:
+      continuous: 50.0
+      peak: 50.0
+    units: "A"
+  vdc:
+    time_constant: 2.3318E-4
+    nominal: 48.0
+    fullscale: 116.05
+    maximum: 85.0
+    units: "V"
+    minimum: 18.0
+  estimator:
+    omega1: 732.0
+    tau: 0.00219
+    type: "pll"
+  configuration:
+    identification:
+      id: "ev-3kW"
+      displayName: "3kW Compact BLDC Motor Reference Design"
+      description: "Motor controller for BLDC/PMSM motors"
+    characteristics:
+      device: "dsPIC33CK256MP505"
+      voltage:
+        phase:
+          timeConstant: 2.3318E-4
+          fullscale: 116.05
+        dcLink:
+          timeConstant: 2.3318E-4
+          fullscale: 116.05
+          minimum: 18.0
+          maximum: 85.0
+          default: 48.0
+      current:
+        phase:
+          fullscale: 270.0
+          maximum:
+            continuous: 50
+          timeConstant: 1.81331E-6
+        dcLink:
+          fullscale: 270.0
+          timeConstant: 1.81331E-6
+      pwm:
+        frequency:
+          minimum: 1000
+          maximum: 100000
+          default: 20000
+        deadTime:
+          minimum: 6.7E-7
+          maximum: 6.0E-6
+          default: 1.0E-6
+        dutyCycle:
+          minimum: 0.009
+          maximum: 0.975
+    peripherals:
+      oscillator:
+        clockSource: "internal FRC"
+        inputClockFrequency: 8000000
+      adc:
+        current:
+          a:
+            channel: "AN0"
+            inverted: true
+            signed: true
+          b:
+            channel: "AN4"
+            inverted: true
+            signed: true
+          c:
+            channel: "AN1"
+            inverted: true
+            signed: true
+        voltage:
+          dcLink:
+            channel: "AN15"
+            signed: true
+        other:
+          bridgeTemperature:
+            channel: "AN12"
+            signed: false
+            offset: 5000
+            gain: 0.50354
+          potentiometer:
+            channel: "AN17"
+            signed: true
+        samplingTime:
+          default: 3.0E-7
+          minimum: 3.0E-7
+          maximum: 3.0E-7
+      pwm:
+        polarity:
+          upper: "active-high"
+          lower: "active-high"
+        generators:
+          a: 1
+          b: 2
+          c: 3
+        fault:
+          polarity: "active-high"
+          source: "CLC1"
+      opamp:
+        enabled:
+        - 1
+        - 2
+        - 3
+      comparator:
+        source: "CMP1A"
+        inverted: false
+        threshold: 0.95
+      gpio:
+        MCAF_LED2:
+          pin: "RC11"
+          direction: "output"
+          polarity: "active-high"
+        MCAF_HALL_A:
+          direction: "input"
+          pin: "RC4"
+          polarity: "active-high"
+        MCAF_HALL_B:
+          direction: "input"
+          pin: "RC5"
+          polarity: "active-high"
+        MCAF_HALL_C:
+          direction: "input"
+          pin: "RC10"
+          polarity: "active-high"
+      uart:
+        pins:
+          RX: "RC9"
+          TX: "RC8"
+      debugger:
+        channel: 3
+  pwm:
+    period: 5.0E-5
+    duty_cycle:
+      maximum: 0.975
+      minimum: 0.009
+    deadtime: 1.0E-6
+  idc:
+    units: "A"
+  sampling_time:
+    current: 5.0E-5
+    velocity: 0.001
+  processor:
+    clock_frequency: 1.0E8
+    device: "dsPIC33CK256MP505"

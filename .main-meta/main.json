@@ -1,0 +1,54 @@
+{
+   "metaDataVersion":"1.0.0",
+   "category":"com.microchip.ide.project",
+   "content":{
+      "metaDataVersion":"1.3.0",
+      "name":"com.microchip.mplabx.project.dspic33ck256mp505-3kw-bldc-driver",
+      "version":"1.0.0",
+      "displayName":"dsPIC33CK256MP505 3kW BLDC Motor Driver",
+      "projectName":"dspic33ck256mp505-3kw-bldc-driver",
+      "shortDescription":"Sensorless Field Oriented Control (FOC) of a BLDC hub motor using the MCAF PLL estimator on the 3kW BLDC Motor Driver board with dsPIC33CK256MP505, generated with MCC Melody and motorBench Development Suite.",
+      "ide":{
+         "name":"MPLABX",
+         "semverRange":">=6.30.0"
+      },
+      "compiler":{
+         "name":"XC-DSC",
+         "semverRange":">=3.21.0"
+      },
+      "dfp":{
+         "name":"dsPIC33CK-MP_DFP",
+         "semverRange":"=1.15.423"
+      },
+	  "configurator": {
+         "name": "MCC",
+         "semverRange": ">=5.7.0"
+      },
+      "device":{
+         "metaDataVersion":"1.0.0",
+         "category":"com.microchip.portal.contentRef",
+         "content":{
+            "metaDataVersion":"1.0.0",
+            "category":"com.microchip.device",
+            "name":"dsPIC33CK256MP505",
+            "versionRange":"*"
+         }
+      },
+      "peripherals":[
+         "ADC",
+         "PWM",
+         "UART",
+         "OPA",
+         "CMP",
+         "TMR",
+         "SCCP"
+      ],
+      "keywords":[
+         "Motor Control",
+         "PMSM",
+         "Sensorless Control",
+         "FOC",
+         "dsPIC"
+      ]
+   }
+}
